@@ -1,0 +1,10 @@
+# original artwork sources (69 MB); the exported copies live in assets/img/design
+/desain/
+
+# attachments downloaded by the desk app
+/.cloud-attachments/
+
+# OS clutter
+.DS_Store
+Thumbs.db
+desktop.ini

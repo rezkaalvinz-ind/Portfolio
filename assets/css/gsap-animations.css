@@ -1,0 +1,66 @@
+/* GSAP Animation Support Styles
+   Initial states and animation helpers */
+
+/* Hero entrance - prevent FOUC (Flash of Unstyled Content) */
+.hero__word,
+.hero__caption,
+.hero__bottom .social li,
+.hero__hey {
+  /* Will be overridden by GSAP, but provides fallback */
+  opacity: 0;
+  animation: gsap-fallback-fade 0.6s ease-out 0.3s forwards;
+}
+
+/* Fallback animation if GSAP fails to load */
+@keyframes gsap-fallback-fade {
+  to {
+    opacity: 1;
+  }
+}
+
+/* If GSAP is loaded and working, disable fallback */
+.gsap-active .hero__word,
+.gsap-active .hero__caption,
+.gsap-active .hero__bottom .social li,
+.gsap-active .hero__hey {
+  animation: none;
+}
+
+/* Smooth transitions for interactive elements */
+.social a,
+.hero__hey {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Ensure transforms don't break layout */
+.hero__word,
+.hero__caption,
+.social li {
+  transform-origin: center;
+  backface-visibility: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Reduced motion override */
+@media (prefers-reduced-motion: reduce) {
+  .hero__word,
+  .hero__caption,
+  .hero__bottom .social li,
+  .hero__hey {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+}
+
+/* Performance hint for animating elements */
+.hero__word,
+.social li {
+  will-change: transform, opacity;
+}
+
+/* Remove will-change after animation (handled by GSAP clearProps) */
+.animation-complete .hero__word,
+.animation-complete .social li {
+  will-change: auto;
+}

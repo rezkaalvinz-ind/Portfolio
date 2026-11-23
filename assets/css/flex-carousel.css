@@ -1,0 +1,175 @@
+/* FlexCarousel — component styles (port of the React Bits stylesheet)
+   plus the host sizing used by the design gallery. */
+
+.flex-carousel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: contain;
+  outline: none;
+}
+
+.flex-carousel[data-hover='open'] { cursor: zoom-in; }
+.flex-carousel[data-hover='close'] { cursor: zoom-out; }
+.flex-carousel[data-dragging] { cursor: grabbing; }
+
+.flex-carousel:focus-visible {
+  box-shadow: inset 0 0 0 2px rgba(128, 128, 140, 0.55);
+}
+
+.flex-carousel__caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(50% + var(--flex-carousel-half) * var(--flex-carousel-lift, 1) + 22px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 0 16px;
+  pointer-events: none;
+  text-align: center;
+  animation: flex-carousel-reveal 900ms ease both;
+}
+
+.flex-carousel__caption[hidden] { display: none; }
+
+.flex-carousel__title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 100%;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.35;
+  animation: flex-carousel-title 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flex-carousel__subtitle {
+  font-weight: 400;
+  opacity: 0.6;
+}
+
+.flex-carousel__count {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 12px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.5;
+  transition: opacity 400ms ease;
+}
+
+.flex-carousel__count[data-hidden] { opacity: 0; }
+
+.flex-carousel__digits { display: inline-flex; }
+
+.flex-carousel__digit {
+  display: inline-block;
+  height: 1em;
+  overflow: hidden;
+}
+
+.flex-carousel__reel {
+  display: flex;
+  flex-direction: column;
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flex-carousel__reel span { height: 1em; }
+
+.flex-carousel__slash { opacity: 0.6; }
+
+.flex-carousel__live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes flex-carousel-title {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes flex-carousel-reveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flex-carousel__caption,
+  .flex-carousel__title { animation: none; }
+  .flex-carousel__reel { transition: none; }
+}
+
+/* ---------------- host: design gallery ---------------- */
+
+.design-carousel {
+  position: relative;
+  margin-bottom: var(--s-8);
+}
+
+.design-carousel .flex-carousel {
+  height: 560px;
+}
+
+@media (max-width: 767px) {
+  .design-carousel .flex-carousel { height: 430px; }
+}
+
+/* no-JS / no-WebGL2 fallback: a plain scroll strip of the same artwork */
+.design-strip {
+  display: flex;
+  gap: var(--s-3);
+  overflow-x: auto;
+  padding-bottom: var(--s-3);
+  scroll-snap-type: x mandatory;
+}
+
+.design-carousel.has-carousel .design-strip { display: none; }
+
+.design-strip figure {
+  flex: 0 0 clamp(150px, 40vw, 230px);
+  margin: 0;
+  scroll-snap-align: center;
+}
+
+.design-strip img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  background: var(--muted);
+}
+
+.design-strip figcaption {
+  margin-top: var(--s-2);
+  font-size: var(--fs-meta);
+  color: var(--muted-fg);
+}
+
+.design-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-4);
+  padding-top: var(--s-6);
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 640px) {
+  .design-actions .btn { width: 100%; }
+}
