@@ -38,7 +38,7 @@
     }
   }
 
-  apply(stored());
+  apply(stored() || 'dark');
 
   if (toggle) {
     toggle.addEventListener('click', function () {
