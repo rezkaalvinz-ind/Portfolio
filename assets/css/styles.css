@@ -119,6 +119,20 @@ html {
   html { scroll-behavior: auto; }
 }
 
+/* Lenis keeps native page scrolling and smooths wheel input. Keep its active
+   root from combining with CSSOM smooth scrolling; reduced motion is handled
+   by Lenis and the native rule above. */
+html.lenis { scroll-behavior: auto; }
+html.lenis,
+html.lenis body { height: auto; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+.lenis [data-lenis-prevent],
+.lenis [data-lenis-prevent-wheel],
+.lenis [data-lenis-prevent-touch],
+.lenis [data-lenis-prevent-vertical],
+.lenis [data-lenis-prevent-horizontal] { overscroll-behavior: contain; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
+
 body {
   margin: 0;
   background: var(--bg);

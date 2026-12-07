@@ -31,7 +31,23 @@
     { x: 63,   y: 12,   size: 16, rot: 0,   speed: 2.0, kind: 'dim' },
     { x: 68,   y: 64,   size: 22, rot: 0,   speed: 1.8, kind: 'dim' },
     { x: 12,   y: 33,   size: 20, rot: 0,   speed: 2.1, kind: 'dim', sm: true },
-    { x: 88,   y: 44,   size: 18, rot: 0,   speed: 2.3, kind: 'dim' }
+    { x: 88,   y: 44,   size: 18, rot: 0,   speed: 2.3, kind: 'dim' },
+    { x: 44,   y: 7,    size: 26, rot: 0,   speed: 1.7, kind: 'dim' },
+    { x: 70,   y: 18,   size: 36, rot: 8,   speed: 1.3, kind: 'outline' },
+    { x: 97,   y: 46,   size: 44, rot: 9,   speed: 0.8 },
+    { x: 3,    y: 62,   size: 34, rot: -6,  speed: 1.5, kind: 'outline', sm: true },
+    { x: 10,   y: 86,   size: 52, rot: -6,  speed: 1.0, sm: true },
+    { x: 39,   y: 96,   size: 26, rot: 0,   speed: 1.9, kind: 'dim', sm: true },
+    { x: 62,   y: 84,   size: 40, rot: 10,  speed: 1.2, kind: 'outline', sm: true },
+    { x: 78,   y: 92,   size: 30, rot: 0,   speed: 1.6, kind: 'dim', sm: true },
+    { x: 90,   y: 90,   size: 48, rot: 12,  speed: 0.9 },
+    { x: 47,   y: 27,   size: 22, rot: 0,   speed: 2.0, kind: 'dim', sm: true },
+    { x: 4,    y: 8,    size: 28, rot: -9,  speed: 1.8, kind: 'outline', sm: true },
+    { x: 66,   y: 72,   size: 26, rot: 0,   speed: 1.9, kind: 'dim', sm: true },
+    { x: 82,   y: 20,   size: 30, rot: -7,  speed: 1.4, kind: 'outline', sm: true },
+    { x: 97,   y: 78,   size: 24, rot: 0,   speed: 2.1, kind: 'dim', sm: true },
+    { x: 36,   y: 76,   size: 50, rot: -14, speed: 1.1 },
+    { x: 89,   y: 33,   size: 34, rot: 6,   speed: 1.3, kind: 'outline', sm: true }
   ];
 
   var frag = document.createDocumentFragment();
@@ -98,6 +114,16 @@
     stagger: { each: 0.035, from: 'random' }
   }, 0.12);
 
+  /* hold the hero in place so the field can travel past it */
+  ScrollTrigger.create({
+    trigger: section,
+    start: 'top top',
+    end: '+=250%',
+    pin: section,
+    anticipatePin: 1,
+    invalidateOnRefresh: true
+  });
+
   PILLS.forEach(function (pill, index) {
     gsap.set(pill.el, { xPercent: -50, yPercent: -50 });
     gsap.set(pill.core, { rotation: pill.rot });
@@ -114,20 +140,33 @@
       ease: 'sine.inOut'
     });
 
-    /* the field sinks as the hero scrolls away: nearer (larger) glyphs drop
-       further, shrink a little and fade into the dark, like going under */
-    var depth = (pill.size - 16) / 62;          // 0 = farthest, 1 = nearest
-    gsap.fromTo(pill.el, { y: -(8 + depth * 22), scale: 1, opacity: 1 }, {
-      y: 96 + depth * 300,
-      scale: 0.86 - depth * 0.08,
-      opacity: 0.08,
-      ease: 'power1.in',
-      scrollTrigger: {
-        trigger: section,
-        start: 'top top',
-        end: 'bottom top',
-        scrub: 1.1 + (index % 3) * 0.18
-      }
-    });
+  });
+
+  /* one scrubbed driver for the whole field: while the hero stays pinned the
+     glyphs climb and recycle from the bottom, so the pin never runs empty */
+  var drift = { p: 0 };
+  gsap.to(drift, {
+    p: 1,
+    ease: 'none',
+    scrollTrigger: {
+      trigger: section,
+      start: 'top top',
+      end: '+=250%',
+      scrub: 1.15,
+      invalidateOnRefresh: true
+    },
+    onUpdate: function () {
+      var h = section.offsetHeight;
+      if (!h) return;
+      var rise = drift.p * window.innerHeight * 3.2;
+      PILLS.forEach(function (pill) {
+        var base = (pill.y / 100) * h;
+        var wrap = pill.size * 1.2;
+        var cycle = h + wrap * 2;
+        var pos = base - rise;
+        pos = ((pos + wrap) % cycle + cycle) % cycle - wrap;
+        gsap.set(pill.el, { y: pos - base });
+      });
+    }
   });
 })();

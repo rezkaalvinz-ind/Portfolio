@@ -17,6 +17,9 @@
   color: #f5f2e6;
 }
 
+/* once pinned the hero has to cover the whole viewport, not the small one */
+.imagination.is-live { min-height: 100vh; }
+
 /* a soft wash so the capsules sink into the edges */
 .imagination::before {
   content: "";
