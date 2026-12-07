@@ -1,0 +1,9 @@
+/* Header motion — entrance + hide-on-scroll (GSAP drives the transforms). */
+
+.site-header {
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header { transform: none !important; }
+}

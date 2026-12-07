@@ -11,7 +11,17 @@
 }
 
 @media (max-width: 900px) {
-  .about__card { grid-column: auto; }
+  /* let the card shrink inside the single column and keep it centered */
+  .about__card {
+    grid-column: auto;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .about__card .profile-card {
+    width: min(100%, 320px);
+    margin-inline: auto;
+  }
 }
 
 .profile-card {

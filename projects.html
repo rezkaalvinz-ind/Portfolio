@@ -4,19 +4,37 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>All projects — Rezka Alfin Maulana</title>
-  <meta name="description" content="Every project by Rezka Alfin Maulana, split into coding work and design studies." />
+  <meta name="description" content="Explore Rezka Alfin Maulana's portfolio across vibecode, poster design, UI/UX design, and photography." />
   <meta name="theme-color" content="#FAFAFA" />
   <meta property="og:title" content="All projects — Rezka Alfin Maulana" />
-  <meta property="og:description" content="Coding work and design studies, in two lists." />
+  <meta property="og:description" content="Vibecode, poster design, UI/UX design, and photography by Rezka Alfin Maulana." />
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="assets/css/styles.css?v=23" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=39" />
+  <link rel="stylesheet" href="assets/css/projects-hero.css?v=9" />
+  <link rel="stylesheet" href="assets/css/projects-scroll.css?v=25" />
+  <link rel="stylesheet" href="assets/css/imagination-hero.css?v=7" />
+  <link rel="stylesheet" href="assets/css/header-motion.css?v=1" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2309090B'/%3E%3Ctext x='16' y='23' font-family='sans-serif' font-size='18' font-weight='800' fill='%23FAFAFA' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E" />
-  <script>document.documentElement.classList.remove('no-js');</script>
+  <script>
+    document.documentElement.classList.remove('no-js');
+    document.documentElement.classList.add('js');
+    window.addEventListener('load', function () {
+      if (!window.__projectsHeroTimeline) document.documentElement.classList.remove('js');
+    });
+  </script>
   <script src="assets/js/gooey-nav.js?v=1" defer></script>
-  <script src="assets/js/main.js?v=20" defer></script>
+  <script src="assets/js/main.js?v=21" defer></script>
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="assets/js/projects-hero-art.js?v=5" defer></script>
+  <script src="assets/js/projects-hero.js?v=14" defer></script>
+  <script src="assets/js/projects-scroll.js?v=29" defer></script>
+  <script src="assets/js/header-motion.js?v=1" defer></script>
   <script src="assets/js/design-cards.js?v=3" defer></script>
+  <script src="assets/js/uiux-stack.js?v=7" defer></script>
+  <script src="assets/js/imagination-hero.js?v=6" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -49,7 +67,8 @@
 
         <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
-            <path d="M3 6h18M3 12h18M3 18h18" />
+            <path class="menu-open" d="M3 6h18M3 12h18M3 18h18" />
+            <path class="menu-close" d="m6 6 12 12M18 6 6 18" />
           </svg>
         </button>
       </div>
@@ -57,31 +76,183 @@
   </header>
 
   <main id="main">
-    <!-- ============================ page head ============================ -->
-    <section class="page-head">
-      <div class="container">
-        <p class="eyebrow">All projects</p>
-        <h1>Everything,<br />in two piles.</h1>
-        <p>
-          Coding work is the shipped product and front-end work; design is the drawing-board
-          set — exercises, worksheets, and assignment pieces. Same hands, different tools.
-        </p>
-        <div class="page-jump">
-          <a class="chip" href="#coding">Coding <span class="chip__count">3</span></a>
-          <a class="chip" href="#design">Design <span class="chip__count">25</span></a>
+    <!-- ============================ hero ============================ -->
+    <section class="hero-stage" data-hero aria-labelledby="hero-title">
+      <div class="hero-stage__inner">
+        <h1 class="visually-hidden" id="hero-title">Welcome to my project</h1>
+
+        <div class="hero-stage__title" aria-hidden="true">
+          <span class="hero-stage__line hero-stage__line--one" data-hero-line="one">
+            <span class="hero-word">
+              <span class="welcome-1 hero-letter">
+                <span class="hero-flair hero-flair--circles" data-flair="circles"></span>
+                <span class="hero-flair hero-flair--windmill" data-flair="windmill"></span>
+                <span class="hero-letter__clip"><span class="hero-glyph">W</span></span>
+              </span><!--
+           --><span class="welcome-2 hero-letter"><span class="hero-letter__clip"><span class="hero-glyph">e</span></span></span><!--
+           --><span class="welcome-3 hero-letter"><span class="hero-letter__clip"><span class="hero-glyph">l</span></span></span><!--
+           --><span class="welcome-4 hero-letter"><span class="hero-letter__clip"><span class="hero-glyph">c</span></span></span><!--
+           --><span class="welcome-5 hero-letter"><span class="hero-letter__clip"><span class="hero-glyph">o</span></span></span><!--
+           --><span class="welcome-6 hero-letter"><span class="hero-letter__clip"><span class="hero-glyph">m</span></span></span><!--
+           --><span class="welcome-7 hero-letter"><span class="hero-letter__clip"><span class="hero-glyph">e</span></span></span>
+            </span>
+          </span>
+
+          <span class="hero-stage__line hero-stage__line--two" data-hero-line="two">
+            <span class="hero-word">
+              <span class="to-1 hero-letter"><span class="hero-letter__clip"><span class="hero-glyph">t</span></span></span><!--
+           --><span class="to-2 hero-letter">
+                <span class="hero-flair hero-flair--star" data-flair="star"></span>
+                <span class="hero-letter__clip"><span class="hero-glyph">o</span></span>
+              </span>
+            </span><!--
+         --><span class="hero-word">
+              <span class="my-1 hero-letter"><span class="hero-letter__clip"><span class="hero-glyph">m</span></span></span><!--
+           --><span class="my-2 hero-letter"><span class="hero-letter__clip"><span class="hero-glyph">y</span></span></span>
+            </span><!--
+         --><span class="hero-word">
+              <span class="project-1 hero-letter"><span class="hero-letter__clip"><span class="hero-glyph">p</span></span></span><!--
+           --><span class="project-2 hero-letter"><span class="hero-letter__clip"><span class="hero-glyph">r</span></span></span><!--
+           --><span class="project-3 hero-letter"><span class="hero-letter__clip"><span class="hero-glyph">o</span></span></span><!--
+           --><span class="project-4 hero-letter"><span class="hero-letter__clip"><span class="hero-glyph">j</span></span></span><!--
+           --><span class="project-5 hero-letter">
+                <span class="hero-letter__clip"><span class="hero-glyph">e</span></span>
+              </span><!--
+           --><span class="project-6 hero-letter">
+                <span class="hero-flair hero-flair--worm" data-flair="worm"></span>
+                <span class="hero-letter__clip"><span class="hero-glyph">c</span></span>
+              </span><!--
+           --><span class="project-7 hero-letter">
+                <span class="hero-flair hero-flair--bolt" data-flair="bolt"></span>
+                <span class="hero-letter__clip"><span class="hero-glyph">t</span></span>
+              </span>
+            </span>
+          </span>
+        </div>
+
+        <div class="hero-stage__foot">
+          <div class="hero-stage__note">
+            <span class="hero-stage__brace" data-hero-brace aria-hidden="true"></span>
+            <p class="hero-stage__label">Coding is the shipped work; design is the drawing-board set. Same hands, different tools.</p>
+            <span class="hero-stage__brace hero-stage__brace--right" data-hero-brace aria-hidden="true"></span>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ============================ coding ============================ -->
-    <section class="section" id="coding">
+    <!-- ============================ design & build intro ============================ -->
+    <section class="story-intro" id="design-intro" data-story-intro aria-labelledby="story-intro-title">
+      <div class="story-intro__inner">
+        <div class="story-intro__copy">
+          <h2 class="visually-hidden" id="story-intro-title">Design the idea, bring it to life</h2>
+          <div class="story-intro__badges">
+            <p class="story-intro__badge story-intro__badge--pink">Design the idea</p>
+            <p class="story-intro__badge story-intro__badge--orange">Bring it to life</p>
+          </div>
+          <p class="story-intro__text">I explore the problem, give the idea its visual language, then use code to turn it into something people can use.</p>
+        </div>
+
+        <div class="story-intro__art" aria-hidden="true">
+          <span class="story-intro__shape story-intro__ring" data-intro-shape="ring"></span>
+          <span class="story-intro__shape story-intro__flower" data-intro-shape="flower">
+            <i></i><i></i><i></i><i></i>
+          </span>
+          <span class="story-intro__shape story-intro__dome" data-intro-shape="dome"></span>
+          <span class="story-intro__shape story-intro__hourglass" data-intro-shape="hourglass">
+            <i></i><i></i>
+          </span>
+          <span class="story-intro__shape story-intro__diamond" data-intro-shape="diamond"></span>
+        </div>
+        <div class="story-intro__story-column">
+          <!-- Horizontal story stays beside the opening artwork in the same pinned section. -->
+          <section class="shapes" id="behind" data-shapes aria-labelledby="shapes-title">
+            <div class="shapes__sticky">
+              <div class="shapes__head">
+                <h2 class="shapes__eyebrow" id="shapes-title">Why I design &amp; build</h2>
+                <p class="shapes__count">Designer × Programmer</p>
+              </div>
+
+              <div class="shapes__viewport">
+                <div class="shapes__track" data-shapes-track>
+                  <div class="story-run">
+                    <p class="story-paragraph" data-story-copy>I start with the problem: what should this make easier, and for whom? I sketch before I code, moving between paper and browser until both tell the same story. I keep the build lean, choose tools that earn their place, then ship, listen, and look again. Design gives an idea its point of view; programming brings it to life. Working across both lets me carry a thought from its first rough line to something people can use.</p>
+                    <div class="story-art" aria-hidden="true">
+                      <span class="story-shape story-shape--windmill" data-story-shape="windmill" data-story-beat="2"></span>
+                      <span class="story-shape story-shape--plane" data-story-shape="paper-plane" data-story-beat="4">
+                        <svg viewBox="0 0 480 300" fill="none" aria-hidden="true" focusable="false">
+                          <defs>
+                            <linearGradient id="story-plane-trail" x1="-2450" y1="136" x2="40" y2="136" gradientUnits="userSpaceOnUse">
+                              <stop stop-color="#F6A4EF" />
+                              <stop offset="0.58" stop-color="#C876F5" />
+                              <stop offset="1" stop-color="#79DFF0" />
+                            </linearGradient>
+                            <linearGradient id="story-plane-upper-left" x1="62" y1="133" x2="203" y2="100" gradientUnits="userSpaceOnUse">
+                              <stop stop-color="#F18DE7" />
+                              <stop offset="1" stop-color="#DDA2F5" />
+                            </linearGradient>
+                            <linearGradient id="story-plane-upper-right" x1="214" y1="99" x2="461" y2="139" gradientUnits="userSpaceOnUse">
+                              <stop stop-color="#DDA9FA" />
+                              <stop offset="0.55" stop-color="#C2A5FA" />
+                              <stop offset="1" stop-color="#A9B7F4" />
+                            </linearGradient>
+                            <linearGradient id="story-plane-lower" x1="155" y1="137" x2="357" y2="221" gradientUnits="userSpaceOnUse">
+                              <stop stop-color="#D6A5F2" />
+                              <stop offset="0.52" stop-color="#C8B4F7" />
+                              <stop offset="1" stop-color="#A7DDF5" />
+                            </linearGradient>
+                          </defs>
+                          <path class="story-plane-trail" d="M-280 136L-2750 136" stroke="url(#story-plane-trail)" stroke-width="4" stroke-linecap="round" />
+                          <path class="story-plane-trail story-plane-trail--fine" d="M-280 120L-2700 120" stroke="url(#story-plane-trail)" stroke-width="2.2" stroke-linecap="round" />
+                          <path class="story-plane-trail story-plane-trail--fine" d="M-280 152L-2620 152" stroke="url(#story-plane-trail)" stroke-width="1.8" stroke-linecap="round" />
+                          <path d="M40 136L191 98L462 98L462 102L287 175L139 230L111 142Z" fill="url(#story-plane-lower)" />
+                          <path d="M40 136L191 98L254 124L111 142Z" fill="url(#story-plane-upper-left)" />
+                          <path d="M191 98L462 98L462 102L111 142L254 124Z" fill="url(#story-plane-upper-right)" />
+                          <path d="M40 136L191 98L462 98L462 102L287 175L139 230L111 142Z" stroke="#F9D8F7" stroke-width="2" stroke-linejoin="round" />
+                          <path d="M40 136L111 142L462 102" stroke="#9569D4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".8" />
+                          <path d="M191 98L254 124" stroke="#F0D0FF" stroke-width="2" stroke-linecap="round" opacity=".85" />
+                        </svg>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ imagination ============================ -->
+    <section class="imagination" id="imagination" data-imagination aria-labelledby="imagination-title">
+      <div class="imagination__particles" data-imagination-particles aria-hidden="true"></div>
+
+      <div class="imagination__inner">
+        <h2 class="imagination__title" id="imagination-title">
+          <span class="imagination__line-mask"><span class="imagination__line-inner" data-imagination-line>Let Your</span></span>
+          <span class="imagination__line-mask"><span class="imagination__line-inner" data-imagination-line>Imagination Run Wild</span></span>
+        </h2>
+        <p class="imagination__lede" data-imagination-lede>Every project below started as a wild idea. Scroll on and watch it turn into something you can click, drag, and use.</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <nav class="project-category-nav filters" aria-label="Project categories">
+        <a class="chip" href="#vibecode">Vibecode</a>
+        <a class="chip" href="#poster-design">Poster Design</a>
+        <a class="chip" href="#ui-ux-design">UI/UX Design</a>
+        <a class="chip" href="#photography">Photography</a>
+      </nav>
+    </div>
+
+    <!-- ============================ Vibecode ============================ -->
+    <section class="section" id="vibecode">
       <div class="container">
         <div class="collection-head">
           <div>
-            <p class="eyebrow">Coding</p>
+            <p class="eyebrow">Vibecode</p>
             <h2>Product &amp; front-end work</h2>
           </div>
-          <p class="collection-count">03 projects</p>
+          <p class="collection-count">04 projects</p>
         </div>
 
         <ul class="work-grid">
@@ -143,42 +314,63 @@
               </div>
             </a>
           </li>
+
+          <li>
+            <a class="card" href="https://neonpharma.vercel.app/" target="_blank" rel="noopener noreferrer">
+              <div class="card__media">
+                <img src="assets/img/neonpharma.jpg" alt="Neon Pharma hero: a lilac clay-style scene with a capsule, a first-aid card, and the headline Your Health, Our Little Care." width="1200" height="900" loading="lazy" decoding="async" />
+              </div>
+              <div class="card__body">
+                <div>
+                  <h3 class="card__title">Neon Pharma</h3>
+                  <p class="card__desc">A digital pharmacy storefront — product search, categories, wishlist, cart, and an account flow in a soft clay-style interface.</p>
+                </div>
+                <svg class="card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M9 7h8v8" />
+                </svg>
+              </div>
+              <div class="card__meta">
+                <span class="tag">Vibecoding</span><span class="tag">Web app</span><span class="tag">Live</span><span class="tag">2026</span>
+              </div>
+            </a>
+          </li>
         </ul>
       </div>
     </section>
 
-    <!-- ============================ design ============================ -->
-    <section class="section design" id="design">
+    <!-- ============================ Poster Design ============================ -->
+    <section class="section" id="poster-design">
       <div class="container">
         <div class="collection-head">
           <div>
-            <p class="eyebrow">Design</p>
-            <h2>Studies &amp; assignments</h2>
+            <p class="eyebrow">Poster Design</p>
+            <h2>Poster &amp; latihan desain</h2>
           </div>
-          <p class="collection-count">26 pieces</p>
+          <p class="collection-count">26 designs</p>
         </div>
+        <p class="uiux-intro">Latihan dan tugas desain dari bangku sekolah. Klik satu kartu untuk melihat kapan dibuat dan tool yang dipakai.</p>
 
         <ul class="design-grid">
           <li>
             <figure>
               <a href="assets/img/design/latihan-3.jpg" target="_blank" rel="noopener noreferrer">
-                <img src="assets/img/design/latihan-3.jpg" alt="Tugas 10 — design piece" width="825" height="1200" loading="lazy" decoding="async" />
+                <img src="assets/img/design/latihan-3.jpg" alt="Latihan 3 — latihan desain" width="825" height="1200" loading="lazy" decoding="async" />
               </a>
-              <figcaption>Tugas 10 <span>01</span></figcaption>
+              <figcaption>Latihan 3 <span>01</span></figcaption>
             </figure>
           </li>
           <li>
             <figure>
               <a href="assets/img/design/latihan-4.jpg" target="_blank" rel="noopener noreferrer">
-                <img src="assets/img/design/latihan-4.jpg" alt="Tugas 11 — design piece" width="852" height="1200" loading="lazy" decoding="async" />
+                <img src="assets/img/design/latihan-4.jpg" alt="Latihan 4 — latihan desain" width="852" height="1200" loading="lazy" decoding="async" />
               </a>
-              <figcaption>Tugas 11 <span>02</span></figcaption>
+              <figcaption>Latihan 4 <span>02</span></figcaption>
             </figure>
           </li>
           <li>
             <figure>
               <a href="assets/img/design/latihan-5.jpg" target="_blank" rel="noopener noreferrer">
-                <img src="assets/img/design/latihan-5.jpg" alt="Latihan 5 — design piece" width="812" height="1200" loading="lazy" decoding="async" />
+                <img src="assets/img/design/latihan-5.jpg" alt="Latihan 5 — latihan desain" width="812" height="1200" loading="lazy" decoding="async" />
               </a>
               <figcaption>Latihan 5 <span>03</span></figcaption>
             </figure>
@@ -186,7 +378,7 @@
           <li>
             <figure>
               <a href="assets/img/design/lembar-kerja-1.jpg" target="_blank" rel="noopener noreferrer">
-                <img src="assets/img/design/lembar-kerja-1.jpg" alt="Lembar Kerja 1 — design piece" width="960" height="1200" loading="lazy" decoding="async" />
+                <img src="assets/img/design/lembar-kerja-1.jpg" alt="Lembar Kerja 1 — lembar kerja" width="960" height="1200" loading="lazy" decoding="async" />
               </a>
               <figcaption>Lembar Kerja 1 <span>04</span></figcaption>
             </figure>
@@ -194,7 +386,7 @@
           <li>
             <figure>
               <a href="assets/img/design/lembar-kerja-2.jpg" target="_blank" rel="noopener noreferrer">
-                <img src="assets/img/design/lembar-kerja-2.jpg" alt="Lembar Kerja 2 — design piece" width="960" height="1200" loading="lazy" decoding="async" />
+                <img src="assets/img/design/lembar-kerja-2.jpg" alt="Lembar Kerja 2 — lembar kerja" width="960" height="1200" loading="lazy" decoding="async" />
               </a>
               <figcaption>Lembar Kerja 2 <span>05</span></figcaption>
             </figure>
@@ -202,7 +394,7 @@
           <li>
             <figure>
               <a href="assets/img/design/lembar-kerja-3.jpg" target="_blank" rel="noopener noreferrer">
-                <img src="assets/img/design/lembar-kerja-3.jpg" alt="Lembar Kerja 3 — design piece" width="960" height="1200" loading="lazy" decoding="async" />
+                <img src="assets/img/design/lembar-kerja-3.jpg" alt="Lembar Kerja 3 — lembar kerja" width="960" height="1200" loading="lazy" decoding="async" />
               </a>
               <figcaption>Lembar Kerja 3 <span>06</span></figcaption>
             </figure>
@@ -210,7 +402,7 @@
           <li>
             <figure>
               <a href="assets/img/design/lembar-kerja-4.jpg" target="_blank" rel="noopener noreferrer">
-                <img src="assets/img/design/lembar-kerja-4.jpg" alt="Lembar Kerja 4 — design piece" width="960" height="1200" loading="lazy" decoding="async" />
+                <img src="assets/img/design/lembar-kerja-4.jpg" alt="Lembar Kerja 4 — lembar kerja" width="960" height="1200" loading="lazy" decoding="async" />
               </a>
               <figcaption>Lembar Kerja 4 <span>07</span></figcaption>
             </figure>
@@ -218,7 +410,7 @@
           <li>
             <figure>
               <a href="assets/img/design/lembar-kerja-5.jpg" target="_blank" rel="noopener noreferrer">
-                <img src="assets/img/design/lembar-kerja-5.jpg" alt="Lembar Kerja 5 — design piece" width="960" height="1200" loading="lazy" decoding="async" />
+                <img src="assets/img/design/lembar-kerja-5.jpg" alt="Lembar Kerja 5 — lembar kerja" width="960" height="1200" loading="lazy" decoding="async" />
               </a>
               <figcaption>Lembar Kerja 5 <span>08</span></figcaption>
             </figure>
@@ -226,7 +418,7 @@
           <li>
             <figure>
               <a href="assets/img/design/lembar-kerja-6.jpg" target="_blank" rel="noopener noreferrer">
-                <img src="assets/img/design/lembar-kerja-6.jpg" alt="Lembar Kerja 6 — design piece" width="960" height="1200" loading="lazy" decoding="async" />
+                <img src="assets/img/design/lembar-kerja-6.jpg" alt="Lembar Kerja 6 — lembar kerja" width="960" height="1200" loading="lazy" decoding="async" />
               </a>
               <figcaption>Lembar Kerja 6 <span>09</span></figcaption>
             </figure>
@@ -234,7 +426,7 @@
           <li>
             <figure>
               <a href="assets/img/design/ujian-corel.jpg" target="_blank" rel="noopener noreferrer">
-                <img src="assets/img/design/ujian-corel.jpg" alt="Ujian Corel — design piece" width="846" height="1200" loading="lazy" decoding="async" />
+                <img src="assets/img/design/ujian-corel.jpg" alt="Ujian Corel — karya ujian CorelDRAW" width="846" height="1200" loading="lazy" decoding="async" />
               </a>
               <figcaption>Ujian Corel <span>10</span></figcaption>
             </figure>
@@ -242,15 +434,15 @@
           <li>
             <figure>
               <a href="assets/img/design/tuas-7.jpg" target="_blank" rel="noopener noreferrer">
-                <img src="assets/img/design/tuas-7.jpg" alt="Tugas 7 — design piece" width="960" height="1200" loading="lazy" decoding="async" />
+                <img src="assets/img/design/tuas-7.jpg" alt="Tuas 7 — latihan desain" width="960" height="1200" loading="lazy" decoding="async" />
               </a>
-              <figcaption>Tugas 7 <span>11</span></figcaption>
+              <figcaption>Tuas 7 <span>11</span></figcaption>
             </figure>
           </li>
           <li>
             <figure>
               <a href="assets/img/design/tugas-1.jpg" target="_blank" rel="noopener noreferrer">
-                <img src="assets/img/design/tugas-1.jpg" alt="Tugas 1 — design piece" width="848" height="1200" loading="lazy" decoding="async" />
+                <img src="assets/img/design/tugas-1.jpg" alt="Tugas 1 — tugas sekolah" width="848" height="1200" loading="lazy" decoding="async" />
               </a>
               <figcaption>Tugas 1 <span>12</span></figcaption>
             </figure>
@@ -258,7 +450,7 @@
           <li>
             <figure>
               <a href="assets/img/design/tugas-2.jpg" target="_blank" rel="noopener noreferrer">
-                <img src="assets/img/design/tugas-2.jpg" alt="Tugas 2 — design piece" width="800" height="1200" loading="lazy" decoding="async" />
+                <img src="assets/img/design/tugas-2.jpg" alt="Tugas 2 — tugas sekolah" width="800" height="1200" loading="lazy" decoding="async" />
               </a>
               <figcaption>Tugas 2 <span>13</span></figcaption>
             </figure>
@@ -266,7 +458,7 @@
           <li>
             <figure>
               <a href="assets/img/design/tugas-3.jpg" target="_blank" rel="noopener noreferrer">
-                <img src="assets/img/design/tugas-3.jpg" alt="Tugas 3 — design piece" width="960" height="1200" loading="lazy" decoding="async" />
+                <img src="assets/img/design/tugas-3.jpg" alt="Tugas 3 — tugas sekolah" width="960" height="1200" loading="lazy" decoding="async" />
               </a>
               <figcaption>Tugas 3 <span>14</span></figcaption>
             </figure>
@@ -274,7 +466,7 @@
           <li>
             <figure>
               <a href="assets/img/design/tugas-4.jpg" target="_blank" rel="noopener noreferrer">
-                <img src="assets/img/design/tugas-4.jpg" alt="Tugas 4 — design piece" width="960" height="1200" loading="lazy" decoding="async" />
+                <img src="assets/img/design/tugas-4.jpg" alt="Tugas 4 — tugas sekolah" width="960" height="1200" loading="lazy" decoding="async" />
               </a>
               <figcaption>Tugas 4 <span>15</span></figcaption>
             </figure>
@@ -282,7 +474,7 @@
           <li>
             <figure>
               <a href="assets/img/design/tugas-5.jpg" target="_blank" rel="noopener noreferrer">
-                <img src="assets/img/design/tugas-5.jpg" alt="Tugas 5 — design piece" width="960" height="1200" loading="lazy" decoding="async" />
+                <img src="assets/img/design/tugas-5.jpg" alt="Tugas 5 — tugas sekolah" width="960" height="1200" loading="lazy" decoding="async" />
               </a>
               <figcaption>Tugas 5 <span>16</span></figcaption>
             </figure>
@@ -290,7 +482,7 @@
           <li>
             <figure>
               <a href="assets/img/design/tugas-6.jpg" target="_blank" rel="noopener noreferrer">
-                <img src="assets/img/design/tugas-6.jpg" alt="Tugas 6 — design piece" width="960" height="1200" loading="lazy" decoding="async" />
+                <img src="assets/img/design/tugas-6.jpg" alt="Tugas 6 — tugas sekolah" width="960" height="1200" loading="lazy" decoding="async" />
               </a>
               <figcaption>Tugas 6 <span>17</span></figcaption>
             </figure>
@@ -298,7 +490,7 @@
           <li>
             <figure>
               <a href="assets/img/design/tugas-8.jpg" target="_blank" rel="noopener noreferrer">
-                <img src="assets/img/design/tugas-8.jpg" alt="Tugas 8 — design piece" width="638" height="1200" loading="lazy" decoding="async" />
+                <img src="assets/img/design/tugas-8.jpg" alt="Tugas 8 — tugas sekolah" width="638" height="1200" loading="lazy" decoding="async" />
               </a>
               <figcaption>Tugas 8 <span>18</span></figcaption>
             </figure>
@@ -306,7 +498,7 @@
           <li>
             <figure>
               <a href="assets/img/design/tugas-9.jpg" target="_blank" rel="noopener noreferrer">
-                <img src="assets/img/design/tugas-9.jpg" alt="Tugas 9 — design piece" width="675" height="1200" loading="lazy" decoding="async" />
+                <img src="assets/img/design/tugas-9.jpg" alt="Tugas 9 — tugas sekolah" width="675" height="1200" loading="lazy" decoding="async" />
               </a>
               <figcaption>Tugas 9 <span>19</span></figcaption>
             </figure>
@@ -314,39 +506,39 @@
           <li>
             <figure>
               <a href="assets/img/design/sport-4.jpg" target="_blank" rel="noopener noreferrer">
-                <img src="assets/img/design/sport-4.jpg" alt="Voly — design piece" width="1200" height="1200" loading="lazy" decoding="async" />
+                <img src="assets/img/design/sport-4.jpg" alt="Sport Voli — poster bola voli merah dengan bentuk diamond" width="1200" height="1200" loading="lazy" decoding="async" />
               </a>
-              <figcaption>Voly <span>20</span></figcaption>
+              <figcaption>Sport Voli <span>20</span></figcaption>
             </figure>
           </li>
           <li>
             <figure>
               <a href="assets/img/design/sport-5.jpg" target="_blank" rel="noopener noreferrer">
-                <img src="assets/img/design/sport-5.jpg" alt="Tekwondo — design piece" width="1200" height="1200" loading="lazy" decoding="async" />
+                <img src="assets/img/design/sport-5.jpg" alt="Sport Taekwondo — poster taekwondo biru dengan bentuk kotak" width="1200" height="1200" loading="lazy" decoding="async" />
               </a>
-              <figcaption>Tekwondo <span>21</span></figcaption>
+              <figcaption>Sport Taekwondo <span>21</span></figcaption>
             </figure>
           </li>
           <li>
             <figure>
               <a href="assets/img/design/sport-6.jpg" target="_blank" rel="noopener noreferrer">
-                <img src="assets/img/design/sport-6.jpg" alt="Run — design piece" width="1200" height="1200" loading="lazy" decoding="async" />
+                <img src="assets/img/design/sport-6.jpg" alt="Sport Lari — poster atlet lari hijau dengan bentuk plus" width="1200" height="1200" loading="lazy" decoding="async" />
               </a>
-              <figcaption>Run <span>22</span></figcaption>
+              <figcaption>Sport Lari <span>22</span></figcaption>
             </figure>
           </li>
           <li>
             <figure>
               <a href="assets/img/design/sport-7.jpg" target="_blank" rel="noopener noreferrer">
-                <img src="assets/img/design/sport-7.jpg" alt="Basbol — design piece" width="1200" height="1200" loading="lazy" decoding="async" />
+                <img src="assets/img/design/sport-7.jpg" alt="Sport Softball — poster softball kuning dengan bentuk segitiga" width="1200" height="1200" loading="lazy" decoding="async" />
               </a>
-              <figcaption>Basbol <span>23</span></figcaption>
+              <figcaption>Sport Softball <span>23</span></figcaption>
             </figure>
           </li>
           <li>
             <figure>
               <a href="assets/img/design/pray-1.jpg" target="_blank" rel="noopener noreferrer">
-                <img src="assets/img/design/pray-1.jpg" alt="Pray for Gaza — design piece" width="1080" height="1350" loading="lazy" decoding="async" />
+                <img src="assets/img/design/pray-1.jpg" alt="Pray for Gaza — poster Pray for Gaza dengan potret anak dan reruntuhan" width="1080" height="1350" loading="lazy" decoding="async" />
               </a>
               <figcaption>Pray for Gaza <span>24</span></figcaption>
             </figure>
@@ -354,7 +546,7 @@
           <li>
             <figure>
               <a href="assets/img/design/pray-2.jpg" target="_blank" rel="noopener noreferrer">
-                <img src="assets/img/design/pray-2.jpg" alt="Peace — design piece" width="1080" height="1350" loading="lazy" decoding="async" />
+                <img src="assets/img/design/pray-2.jpg" alt="Peace — poster Peace dengan bentang alam bersambung dan bangku taman" width="1080" height="1350" loading="lazy" decoding="async" />
               </a>
               <figcaption>Peace <span>25</span></figcaption>
             </figure>
@@ -362,12 +554,221 @@
           <li>
             <figure>
               <a href="assets/img/design/bento.jpg" target="_blank" rel="noopener noreferrer">
-                <img src="assets/img/design/bento.jpg" alt="Bento design — design piece" width="846" height="1200" loading="lazy" decoding="async" />
+                <img src="assets/img/design/bento.jpg" alt="NAZLL — papan identitas brand: logo, varian logo, tipografi, palet warna, dan mockup apparel" loading="lazy" decoding="async" />
               </a>
-              <figcaption>Bento design <span>26</span></figcaption>
+              <figcaption>NAZLL <span>26</span></figcaption>
             </figure>
           </li>
         </ul>
+      </div>
+    </section>
+
+    <section class="section" id="ui-ux-design">
+      <div class="container">
+        <div class="collection-head">
+          <div>
+            <p class="eyebrow">UI/UX Design</p>
+            <h2>UI/UX practice in Figma</h2>
+          </div>
+          <p class="collection-count">3 projects · 38 screens</p>
+        </div>
+        <p class="uiux-intro">I'm still learning UI/UX design — every screen below is a practice project built in Figma.</p>
+
+        <div class="uiux-showcase uiux-showcase--row">
+          <div class="uiux-stack-column">
+            <div class="uiux-project-head">
+              <h3 class="uiux-project-title">Beresko</h3>
+              <p class="uiux-project-meta">Home services · 14 screens</p>
+            </div>
+<div class="uiux-stack" data-uiux-stack role="group" aria-label="All fourteen Beresko app screens">
+              <button class="uiux-stack__card" type="button" data-uiux-stack-card data-screen-title="Splash screen" aria-label="Send Splash screen to the back">
+                <img src="assets/img/ui-ux/beresko/android-compact-01.png" alt="" width="412" height="917" decoding="async" />
+                <span class="uiux-stack__label">Splash screen</span>
+              </button>
+              <button class="uiux-stack__card" type="button" data-uiux-stack-card data-screen-title="Onboarding — Services" aria-label="Send Onboarding — Services to the back">
+                <img src="assets/img/ui-ux/beresko/android-compact-02.png" alt="" width="412" height="917" decoding="async" />
+                <span class="uiux-stack__label">Onboarding — Services</span>
+              </button>
+              <button class="uiux-stack__card" type="button" data-uiux-stack-card data-screen-title="Onboarding — Booking" aria-label="Send Onboarding — Booking to the back">
+                <img src="assets/img/ui-ux/beresko/android-compact-03.png" alt="" width="412" height="917" decoding="async" />
+                <span class="uiux-stack__label">Onboarding — Booking</span>
+              </button>
+              <button class="uiux-stack__card" type="button" data-uiux-stack-card data-screen-title="Onboarding — Providers" aria-label="Send Onboarding — Providers to the back">
+                <img src="assets/img/ui-ux/beresko/android-compact-04.png" alt="" width="412" height="917" decoding="async" />
+                <span class="uiux-stack__label">Onboarding — Providers</span>
+              </button>
+              <button class="uiux-stack__card" type="button" data-uiux-stack-card data-screen-title="Sign in" aria-label="Send Sign in to the back">
+                <img src="assets/img/ui-ux/beresko/beresko-login.png" alt="" width="412" height="917" decoding="async" />
+                <span class="uiux-stack__label">Sign in</span>
+              </button>
+              <button class="uiux-stack__card" type="button" data-uiux-stack-card data-screen-title="Create account" aria-label="Send Create account to the back">
+                <img src="assets/img/ui-ux/beresko/beresko-sign-up.png" alt="" width="412" height="917" decoding="async" />
+                <span class="uiux-stack__label">Create account</span>
+              </button>
+              <button class="uiux-stack__card" type="button" data-uiux-stack-card data-screen-title="Home" aria-label="Send Home to the back">
+                <img src="assets/img/ui-ux/beresko/homepage.png" alt="" width="412" height="917" decoding="async" />
+                <span class="uiux-stack__label">Home</span>
+              </button>
+              <button class="uiux-stack__card" type="button" data-uiux-stack-card data-screen-title="Search" aria-label="Send Search to the back">
+                <img src="assets/img/ui-ux/beresko/search.png" alt="" width="412" height="917" decoding="async" />
+                <span class="uiux-stack__label">Search</span>
+              </button>
+              <button class="uiux-stack__card" type="button" data-uiux-stack-card data-screen-title="Service results" aria-label="Send Service results to the back">
+                <img src="assets/img/ui-ux/beresko/result.png" alt="" width="412" height="917" decoding="async" />
+                <span class="uiux-stack__label">Service results</span>
+              </button>
+              <button class="uiux-stack__card" type="button" data-uiux-stack-card data-screen-title="Service detail" aria-label="Send Service detail to the back">
+                <img src="assets/img/ui-ux/beresko/contact-person.png" alt="" width="412" height="917" decoding="async" />
+                <span class="uiux-stack__label">Service detail</span>
+              </button>
+              <button class="uiux-stack__card" type="button" data-uiux-stack-card data-screen-title="Provider profile" aria-label="Send Provider profile to the back">
+                <img src="assets/img/ui-ux/beresko/contact-person-01.png" alt="" width="412" height="917" decoding="async" />
+                <span class="uiux-stack__label">Provider profile</span>
+              </button>
+              <button class="uiux-stack__card" type="button" data-uiux-stack-card data-screen-title="Orders" aria-label="Send Orders to the back">
+                <img src="assets/img/ui-ux/beresko/beresko-orders.png" alt="" width="412" height="917" decoding="async" />
+                <span class="uiux-stack__label">Orders</span>
+              </button>
+              <button class="uiux-stack__card" type="button" data-uiux-stack-card data-screen-title="Chat" aria-label="Send Chat to the back">
+                <img src="assets/img/ui-ux/beresko/beresko-chat.png" alt="" width="412" height="917" decoding="async" />
+                <span class="uiux-stack__label">Chat</span>
+              </button>
+              <button class="uiux-stack__card" type="button" data-uiux-stack-card data-screen-title="Profile" aria-label="Send Profile to the back">
+                <img src="assets/img/ui-ux/beresko/beresko-profile.png" alt="" width="412" height="917" decoding="async" />
+                <span class="uiux-stack__label">Profile</span>
+              </button>
+            </div>
+            <p class="uiux-stack-status" data-uiux-stack-status aria-live="polite">Showing Splash screen · 14 screens. Swipe or drag sideways to continue.</p>
+          </div>
+          <div class="uiux-stack-column">
+            <div class="uiux-project-head">
+              <h3 class="uiux-project-title">Meeowww</h3>
+              <p class="uiux-project-meta">Music app · 8 screens</p>
+            </div>
+<div class="uiux-stack uiux-stack--meeowww" data-uiux-stack role="group" aria-label="All eight Meeowww music app screens">
+              <button class="uiux-stack__card" type="button" data-uiux-stack-card data-screen-title="Splash screen" aria-label="Send Splash screen to the back">
+                <img src="assets/img/ui-ux/meeowww/01-splash.png" alt="" width="390" height="844" decoding="async" />
+                <span class="uiux-stack__label">Splash screen</span>
+              </button>
+              <button class="uiux-stack__card" type="button" data-uiux-stack-card data-screen-title="Log in" aria-label="Send Log in to the back">
+                <img src="assets/img/ui-ux/meeowww/02-login.png" alt="" width="390" height="844" decoding="async" />
+                <span class="uiux-stack__label">Log in</span>
+              </button>
+              <button class="uiux-stack__card" type="button" data-uiux-stack-card data-screen-title="Sign up" aria-label="Send Sign up to the back">
+                <img src="assets/img/ui-ux/meeowww/03-sign-up.png" alt="" width="390" height="844" decoding="async" />
+                <span class="uiux-stack__label">Sign up</span>
+              </button>
+              <button class="uiux-stack__card" type="button" data-uiux-stack-card data-screen-title="Home" aria-label="Send Home to the back">
+                <img src="assets/img/ui-ux/meeowww/04-home.png" alt="" width="390" height="844" decoding="async" />
+                <span class="uiux-stack__label">Home</span>
+              </button>
+              <button class="uiux-stack__card" type="button" data-uiux-stack-card data-screen-title="Discover music" aria-label="Send Discover music to the back">
+                <img src="assets/img/ui-ux/meeowww/05-search-discover.png" alt="" width="390" height="844" decoding="async" />
+                <span class="uiux-stack__label">Discover music</span>
+              </button>
+              <button class="uiux-stack__card" type="button" data-uiux-stack-card data-screen-title="Search suggestions" aria-label="Send Search suggestions to the back">
+                <img src="assets/img/ui-ux/meeowww/06-search-suggestions.png" alt="" width="390" height="844" decoding="async" />
+                <span class="uiux-stack__label">Search suggestions</span>
+              </button>
+              <button class="uiux-stack__card" type="button" data-uiux-stack-card data-screen-title="Search results" aria-label="Send Search results to the back">
+                <img src="assets/img/ui-ux/meeowww/07-search-results.png" alt="" width="390" height="844" decoding="async" />
+                <span class="uiux-stack__label">Search results</span>
+              </button>
+              <button class="uiux-stack__card" type="button" data-uiux-stack-card data-screen-title="Lyrics player" aria-label="Send Lyrics player to the back">
+                <img src="assets/img/ui-ux/meeowww/08-lyrics-player.png" alt="" width="390" height="844" decoding="async" />
+                <span class="uiux-stack__label">Lyrics player</span>
+              </button>
+            </div>
+            <p class="uiux-stack-status" data-uiux-stack-status aria-live="polite">Showing Splash screen · 8 screens. Swipe or drag sideways to continue.</p>
+          </div>
+          <div class="uiux-stack-column">
+            <div class="uiux-project-head">
+              <h3 class="uiux-project-title">Toko Bu Sari</h3>
+              <p class="uiux-project-meta">POS & inventory · 16 screens</p>
+            </div>
+<div class="uiux-stack uiux-stack--toko-bu-sari" data-uiux-stack role="group" aria-label="All sixteen Toko Bu Sari POS and inventory screens">
+              <button class="uiux-stack__card" type="button" data-uiux-stack-card data-screen-title="Home" aria-label="Send Home to the back">
+                <img src="assets/img/ui-ux/toko-bu-sari/01-home.png" alt="" width="780" height="1688" decoding="async" />
+                <span class="uiux-stack__label">Home</span>
+              </button>
+              <button class="uiux-stack__card" type="button" data-uiux-stack-card data-screen-title="Cashier" aria-label="Send Cashier to the back">
+                <img src="assets/img/ui-ux/toko-bu-sari/02-cashier.png" alt="" width="780" height="1688" decoding="async" />
+                <span class="uiux-stack__label">Cashier</span>
+              </button>
+              <button class="uiux-stack__card" type="button" data-uiux-stack-card data-screen-title="Product stock" aria-label="Send Product stock to the back">
+                <img src="assets/img/ui-ux/toko-bu-sari/03-product-stock.png" alt="" width="780" height="1688" decoding="async" />
+                <span class="uiux-stack__label">Product stock</span>
+              </button>
+              <button class="uiux-stack__card" type="button" data-uiux-stack-card data-screen-title="Reports" aria-label="Send Reports to the back">
+                <img src="assets/img/ui-ux/toko-bu-sari/04-reports.png" alt="" width="780" height="1688" decoding="async" />
+                <span class="uiux-stack__label">Reports</span>
+              </button>
+              <button class="uiux-stack__card" type="button" data-uiux-stack-card data-screen-title="Customer credit" aria-label="Send Customer credit to the back">
+                <img src="assets/img/ui-ux/toko-bu-sari/05-customer-credit.png" alt="" width="780" height="1688" decoding="async" />
+                <span class="uiux-stack__label">Customer credit</span>
+              </button>
+              <button class="uiux-stack__card" type="button" data-uiux-stack-card data-screen-title="Add product" aria-label="Send Add product to the back">
+                <img src="assets/img/ui-ux/toko-bu-sari/06-add-product.png" alt="" width="780" height="1688" decoding="async" />
+                <span class="uiux-stack__label">Add product</span>
+              </button>
+              <button class="uiux-stack__card" type="button" data-uiux-stack-card data-screen-title="Stock intake" aria-label="Send Stock intake to the back">
+                <img src="assets/img/ui-ux/toko-bu-sari/07-stock-intake.png" alt="" width="780" height="1688" decoding="async" />
+                <span class="uiux-stack__label">Stock intake</span>
+              </button>
+              <button class="uiux-stack__card" type="button" data-uiux-stack-card data-screen-title="Stock saved" aria-label="Send Stock saved to the back">
+                <img src="assets/img/ui-ux/toko-bu-sari/08-stock-saved.png" alt="" width="780" height="1688" decoding="async" />
+                <span class="uiux-stack__label">Stock saved</span>
+              </button>
+              <button class="uiux-stack__card" type="button" data-uiux-stack-card data-screen-title="Cash payment" aria-label="Send Cash payment to the back">
+                <img src="assets/img/ui-ux/toko-bu-sari/09-cash-payment.png" alt="" width="780" height="1688" decoding="async" />
+                <span class="uiux-stack__label">Cash payment</span>
+              </button>
+              <button class="uiux-stack__card" type="button" data-uiux-stack-card data-screen-title="QRIS transfer" aria-label="Send QRIS transfer to the back">
+                <img src="assets/img/ui-ux/toko-bu-sari/10-qris-transfer.png" alt="" width="780" height="1688" decoding="async" />
+                <span class="uiux-stack__label">QRIS transfer</span>
+              </button>
+              <button class="uiux-stack__card" type="button" data-uiux-stack-card data-screen-title="Select customer for credit" aria-label="Send Select customer for credit to the back">
+                <img src="assets/img/ui-ux/toko-bu-sari/11-select-credit-customer.png" alt="" width="780" height="1688" decoding="async" />
+                <span class="uiux-stack__label">Select customer for credit</span>
+              </button>
+              <button class="uiux-stack__card" type="button" data-uiux-stack-card data-screen-title="Transaction complete" aria-label="Send Transaction complete to the back">
+                <img src="assets/img/ui-ux/toko-bu-sari/12-transaction-complete.png" alt="" width="780" height="1688" decoding="async" />
+                <span class="uiux-stack__label">Transaction complete</span>
+              </button>
+              <button class="uiux-stack__card" type="button" data-uiux-stack-card data-screen-title="Credit detail" aria-label="Send Credit detail to the back">
+                <img src="assets/img/ui-ux/toko-bu-sari/13-credit-detail.png" alt="" width="780" height="1688" decoding="async" />
+                <span class="uiux-stack__label">Credit detail</span>
+              </button>
+              <button class="uiux-stack__card" type="button" data-uiux-stack-card data-screen-title="Record payment" aria-label="Send Record payment to the back">
+                <img src="assets/img/ui-ux/toko-bu-sari/14-record-payment.png" alt="" width="780" height="1688" decoding="async" />
+                <span class="uiux-stack__label">Record payment</span>
+              </button>
+              <button class="uiux-stack__card" type="button" data-uiux-stack-card data-screen-title="WhatsApp reminder" aria-label="Send WhatsApp reminder to the back">
+                <img src="assets/img/ui-ux/toko-bu-sari/15-whatsapp-reminder.png" alt="" width="780" height="1688" decoding="async" />
+                <span class="uiux-stack__label">WhatsApp reminder</span>
+              </button>
+              <button class="uiux-stack__card" type="button" data-uiux-stack-card data-screen-title="Payment saved" aria-label="Send Payment saved to the back">
+                <img src="assets/img/ui-ux/toko-bu-sari/16-payment-saved.png" alt="" width="780" height="1688" decoding="async" />
+                <span class="uiux-stack__label">Payment saved</span>
+              </button>
+            </div>
+            <p class="uiux-stack-status" data-uiux-stack-status aria-live="polite">Showing Home · 16 screens. Swipe or drag sideways to continue.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ Photography ============================ -->
+    <section class="section" id="photography">
+      <div class="container">
+        <div class="collection-head">
+          <div>
+            <p class="eyebrow">Photography</p>
+            <h2>Photo stories</h2>
+          </div>
+          <p class="collection-count">Coming soon</p>
+        </div>
+        <p class="photo-empty"><strong>Photography projects will appear here.</strong>No photography portfolio images were included in the current project files yet.</p>
       </div>
     </section>
   </main>

@@ -9,6 +9,7 @@
   'use strict';
 
   var root = document.documentElement;
+  var isIndonesian = root.lang.toLowerCase().startsWith('id');
   root.classList.remove('no-js');
 
   /* ---------------- theme ---------------- */
@@ -27,7 +28,12 @@
     }
     if (toggle) {
       var isDark = theme === 'dark' || (!theme && media.matches);
-      toggle.setAttribute('aria-label', isDark ? 'Aktifkan tema terang' : 'Aktifkan tema gelap');
+      toggle.setAttribute(
+        'aria-label',
+        isIndonesian
+          ? (isDark ? 'Aktifkan tema terang' : 'Aktifkan tema gelap')
+          : (isDark ? 'Switch to light theme' : 'Switch to dark theme')
+      );
       toggle.setAttribute('aria-pressed', String(isDark));
     }
   }
@@ -55,15 +61,27 @@
     if (!nav || !navToggle) return;
     nav.setAttribute('data-open', String(open));
     navToggle.setAttribute('aria-expanded', String(open));
-    navToggle.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+    navToggle.setAttribute(
+      'aria-label',
+      open
+        ? (isIndonesian ? 'Tutup menu' : 'Close menu')
+        : (isIndonesian ? 'Buka menu' : 'Open menu')
+    );
   }
 
   if (navToggle && nav) {
-    navToggle.addEventListener('click', function () {
+    navToggle.addEventListener('click', function (e) {
       setNav(nav.getAttribute('data-open') !== 'true');
+      e.stopPropagation();
     });
     nav.addEventListener('click', function (e) {
       if (e.target.closest('a')) setNav(false);
+    });
+    document.addEventListener('click', function (e) {
+      if (nav.getAttribute('data-open') === 'true' &&
+          !nav.contains(e.target) && !navToggle.contains(e.target)) {
+        setNav(false);
+      }
     });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') setNav(false);

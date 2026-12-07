@@ -1,0 +1,183 @@
+/* ============================================================
+   Projects hero — GSAP-style entrance on a dark stage.
+   Geometry and type metrics mirror the recorded reference
+   capture (1440×900); type, colour and copy stay with this
+   project.
+   ============================================================ */
+
+.hero-stage {
+  position: relative;
+  overflow: hidden;
+  background: #0b0b0c;
+  color: #fafafa;
+}
+
+.hero-stage__inner {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100svh - 69px);
+  padding: 90px clamp(24px, 6.67vw, 96px) clamp(72px, 14.1vh, 127px);
+}
+
+.hero-stage__title {
+  position: relative;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 13.9vw, 14rem);
+  line-height: 0.9;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: #fafafa;
+}
+
+.hero-stage__line { display: block; white-space: nowrap; }
+.hero-stage__line--one { text-align: left; }
+
+/* the second line hugs the right edge, exactly as the reference does */
+.hero-stage__line--two {
+  display: flex;
+  justify-content: flex-end;
+  /* the last letter's tracking pulls the line's own edge with it */
+  margin-right: -0.02em;
+}
+
+.hero-word {
+  display: inline-flex;
+  align-items: flex-start;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  vertical-align: top;
+}
+.hero-word + .hero-word { margin-left: 0.2em; }
+
+/* Letters are inline-blocks: a flex item's box would be its advance
+   width minus the side bearing, which pulls glyphs into each other. */
+.hero-letter {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+  font-size: inherit;
+  line-height: 0.9;
+}
+
+/* the tracking only pulls letters together inside a word; a word's last
+   letter keeps its advance, so the word gap stays a full 0.2em */
+.hero-letter:not(:last-child) { margin-right: -0.02em; }
+
+/* The window is a little taller than the glyph, so a letter can start
+   fully outside it and land exactly on the baseline. */
+.hero-letter__clip {
+  display: inline-block;
+  overflow: hidden;
+  line-height: 1.1;
+  vertical-align: top;
+}
+
+.hero-glyph {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  line-height: 1.1;
+}
+
+/* glyphs that turn in 3D need their own perspective */
+.my-2 .hero-letter__clip,
+.project-4 .hero-letter__clip { perspective: 750px; }
+
+/* ---------------- decorative shapes ---------------- */
+
+.hero-flair {
+  position: absolute;
+  z-index: 0;
+  display: block;
+  pointer-events: none;
+  color: inherit;
+}
+
+.hero-flair svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 50%;
+}
+
+.hero-flair--windmill { left: 0.76em; top: -0.35em; width: 0.5em; height: 0.5em; }
+/* The smaller circles overlap the windmill like a moving hub. */
+.hero-flair--circles { left: 0.94em; top: -0.22em; width: 0.3em; height: 0.3em; }
+.hero-flair--star { left: 0.48em; top: -0.18em; width: 0.5em; height: 0.5em; }
+.hero-flair--bolt { left: 0.38em; top: -0.72em; width: 0.42em; height: 0.72em; }
+.hero-flair--worm { left: 0.08em; top: 1.1em; width: 0.34em; height: 0.72em; }
+
+/* ---------------- foot ---------------- */
+
+.hero-stage__foot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(24px, 4vw, 64px);
+  margin-top: auto;
+}
+
+.hero-stage__note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: max(25.125rem, min(13.2813vw + 18.75rem, 34.6875rem));
+  max-width: 100%;
+  margin: 0;
+}
+
+.hero-stage__brace {
+  flex: 0 0 auto;
+  width: 28.4219px;
+  height: 82.125px;
+  color: rgba(250, 250, 250, 0.55);
+}
+.hero-stage__brace svg { display: block; width: 100%; height: 100%; }
+.hero-stage__brace--right { transform: rotate(180deg); }
+
+.hero-stage__label {
+  flex: 0 0 427.25px;
+  max-width: 100%;
+  margin: 0 4px;
+  font-family: var(--font-body);
+  font-size: 20.8932px;
+  line-height: 25.0718px;
+  letter-spacing: 0.005em;
+  color: rgba(250, 250, 250, 0.6);
+}
+
+/* ---------------- initial state while GSAP runs ---------------- */
+
+html.js .hero-glyph,
+html.js .hero-flair,
+html.js .hero-stage__brace,
+html.js .hero-stage__label {
+  visibility: hidden;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js .hero-glyph,
+  html.js .hero-flair,
+  html.js .hero-stage__brace,
+  html.js .hero-stage__label {
+    visibility: visible;
+    opacity: 1;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero-stage__inner { padding: 64px clamp(20px, 5vw, 44px) 72px; }
+  .hero-stage__line--two { justify-content: flex-start; }
+  .hero-stage__foot {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: clamp(48px, 10vh, 92px);
+  }
+  .hero-stage__note { width: 100%; }
+  .hero-stage__label { flex: 1 1 auto; font-size: 1rem; line-height: 1.5; }
+  .hero-stage__brace { width: 20px; height: 58px; }
+}

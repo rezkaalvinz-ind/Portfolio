@@ -1,0 +1,164 @@
+/* ============================================================
+   Imagination hero — a dark GSAP-style stage between the story
+   and the project lists. The drifting gradient capsules are
+   decorative; type and copy stay with this project.
+   ============================================================ */
+
+.imagination {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 100svh;
+  overflow: hidden;
+  padding: clamp(88px, 13vh, 148px) var(--gutter) clamp(88px, 12vh, 136px);
+  background: #0b0b0c;
+  color: #f5f2e6;
+}
+
+/* a soft wash so the capsules sink into the edges */
+.imagination::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(58% 52% at 50% 42%, rgb(122 112 208 / 0.1), transparent 72%),
+    radial-gradient(110% 66% at 50% 100%, rgb(0 0 0 / 0.5), transparent 70%);
+  pointer-events: none;
+}
+
+/* ---------------- particle field ---------------- */
+
+.imagination__particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.imagination__particle {
+  position: absolute;
+  z-index: 1;
+  translate: -50% -50%;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: calc(var(--size, 56) * 1px * var(--s, 1));
+  line-height: 1;
+  will-change: transform;
+}
+
+/* the one or two glyphs that pass in front of the type */
+.imagination__particle--front { z-index: 3; }
+
+/* GSAP takes over the centring while it drives the parallax */
+.imagination.is-live .imagination__particle { translate: none; }
+
+/* a gradient-filled </> — the programmer's signature */
+.imagination__core {
+  display: block;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.12em;
+  background: linear-gradient(180deg, #f0bdf4 0%, #b9a8f4 48%, #63c9e7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 16px rgb(150 140 235 / 0.35));
+  transform: rotate(var(--rot, 0deg));
+  transform-origin: 50% 50%;
+}
+
+/* an outlined glyph for the quieter corners */
+.imagination__particle.is-outline .imagination__core {
+  background: none;
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(197 188 240 / 0.55);
+  filter: none;
+}
+
+/* small, low-contrast marks in the background */
+.imagination__particle.is-dim .imagination__core {
+  opacity: 0.4;
+  filter: none;
+}
+
+/* ---------------- copy ---------------- */
+
+.imagination__inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 1320px;
+  text-align: center;
+}
+
+.imagination__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 8vw, 8.25rem);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: #f5f2e6;
+  transform: rotate(-1deg);
+}
+
+.imagination__line-mask {
+  display: block;
+  overflow: hidden;
+  /* room for descenders inside the reveal window */
+  padding-block: 0.06em;
+  margin-block: -0.06em;
+}
+
+.imagination__line-inner { display: block; }
+
+.imagination__lede {
+  max-width: 46ch;
+  margin: clamp(28px, 4.5vh, 44px) 0 0;
+  font-family: var(--font-body);
+  font-size: clamp(1.05rem, 1.5vw, 1.4rem);
+  line-height: 1.45;
+  color: rgb(245 242 230 / 0.78);
+}
+
+/* ---------------- initial reveal state ---------------- */
+
+html.js .imagination__line-inner,
+html.js .imagination__lede {
+  visibility: hidden;
+  opacity: 0;
+}
+
+html.js .imagination.is-static .imagination__line-inner,
+html.js .imagination.is-static .imagination__lede {
+  visibility: visible;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js .imagination__line-inner,
+  html.js .imagination__lede {
+    visibility: visible;
+    opacity: 1;
+  }
+  .imagination__title { transform: none; }
+}
+
+/* ---------------- small screens ---------------- */
+
+@media (max-width: 900px) {
+  .imagination {
+    min-height: 88svh;
+    padding: clamp(76px, 12vh, 116px) clamp(20px, 6vw, 44px);
+  }
+  .imagination__title {
+    font-size: clamp(2.3rem, 10.5vw, 3.7rem);
+    transform: rotate(-0.7deg);
+  }
+  .imagination__particle { --s: 0.66; }
+  .imagination__particle.is-hide-sm { display: none; }
+}

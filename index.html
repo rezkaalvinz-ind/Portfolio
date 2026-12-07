@@ -11,10 +11,10 @@
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="assets/css/styles.css?v=23" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=27" />
   <link rel="stylesheet" href="assets/css/flex-carousel.css?v=1" />
   <link rel="stylesheet" href="assets/css/gsap-animations.css?v=1" />
-  <link rel="stylesheet" href="assets/css/profile-card.css?v=14" />
+  <link rel="stylesheet" href="assets/css/profile-card.css?v=16" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2309090B'/%3E%3Ctext x='16' y='23' font-family='sans-serif' font-size='18' font-weight='800' fill='%23FAFAFA' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E" />
   <script>document.documentElement.classList.remove('no-js');</script>
   
@@ -23,7 +23,7 @@
   
   <script src="assets/js/tech-text.js?v=14" defer></script>
   <script src="assets/js/gooey-nav.js?v=1" defer></script>
-  <script src="assets/js/main.js?v=20" defer></script>
+  <script src="assets/js/main.js?v=21" defer></script>
   <script src="assets/js/hero-entrance.js?v=1" defer></script>
   <script src="assets/js/profile-card.js?v=2" defer></script>
   <script type="module" src="assets/js/design-gallery.js?v=4"></script>
@@ -59,7 +59,8 @@
 
         <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav" aria-label="Buka menu">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
-            <path d="M3 6h18M3 12h18M3 18h18" />
+            <path class="menu-open" d="M3 6h18M3 12h18M3 18h18" />
+            <path class="menu-close" d="m6 6 12 12M18 6 6 18" />
           </svg>
         </button>
       </div>
@@ -121,7 +122,7 @@
             <p class="eyebrow">Project coding</p>
             <h2>Aplikasi yang<br />sudah jalan.</h2>
           </div>
-          <p>Tiga aplikasi web yang saya bangun dan publikasikan: kasir untuk toko kecil, pemutar musik, dan simulator MissionCut. Klik kartunya untuk membuka versi live.</p>
+          <p>Empat aplikasi web yang saya bangun dan publikasikan: kasir untuk toko kecil, pemutar musik, simulator MissionCut, dan apotek digital Neon Pharma. Klik kartunya untuk membuka versi live.</p>
         </div>
 
         <ul class="work-grid reveal">
@@ -173,6 +174,25 @@
                 <div>
                   <h3 class="card__title">MissionCut</h3>
                   <p class="card__desc">Simulator containment — bandingkan skenario, layanan kritis, dan dampak rute sebelum ambil tindakan.</p>
+                </div>
+                <svg class="card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M9 7h8v8" />
+                </svg>
+              </div>
+              <div class="card__meta">
+                <span class="tag">Vibecoding</span><span class="tag">Aplikasi web</span><span class="tag">Live</span><span class="tag">2026</span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="card" href="https://neonpharma.vercel.app/" target="_blank" rel="noopener noreferrer">
+              <div class="card__media">
+                <img src="assets/img/neonpharma.jpg" alt="Hero Neon Pharma: adegan gaya clay ungu muda dengan kapsul, kartu P3K, dan judul Your Health, Our Little Care." width="1200" height="900" loading="lazy" decoding="async" />
+              </div>
+              <div class="card__body">
+                <div>
+                  <h3 class="card__title">Neon Pharma</h3>
+                  <p class="card__desc">Apotek digital — pencarian produk, kategori, wishlist, keranjang, dan alur akun dalam satu antarmuka.</p>
                 </div>
                 <svg class="card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M7 17 17 7M9 7h8v8" />
